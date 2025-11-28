@@ -1,36 +1,50 @@
-// Placeholder for future data storage logic
-
 /**
- * Mock function to save data to storage.
- * Currently logs the key and value being "saved".
+ * Saves data to Chrome's local storage.
  *
  * @param {string} key - The storage key.
- * @param {*} value - The data to save.
+ * @param {*} value - The data to save (must be JSON-serializable).
+ * @returns {Promise<void>} A promise that resolves when the data is saved.
  */
-export function saveData(key, value) {
-  console.log(`Saving key "${key}" to storage (mock)`);
-  // Future implementation for persistent storage goes here.
+export async function saveData(key, value) {
+  try {
+    await chrome.storage.local.set({ [key]: value });
+    console.log(`Successfully saved key "${key}" to storage`);
+  } catch (error) {
+    console.error(`Error saving key "${key}" to storage:`, error);
+    throw error;
+  }
 }
 
 /**
- * Mock function to load data from storage.
- * Currently logs the key being loaded and returns null.
+ * Loads data from Chrome's local storage.
  *
  * @param {string} key - The storage key.
- * @returns {*} The loaded data, currently always null.
+ * @returns {Promise<*>} The loaded data, or null if the key doesn't exist.
  */
-export function loadData(key) {
-  console.log(`Loading key "${key}" from storage (mock)`);
-  return null; // Future implementation for persistent storage goes here.
+export async function loadData(key) {
+  try {
+    const result = await chrome.storage.local.get(key);
+    const value = result[key] ?? null;
+    console.log(`Successfully loaded key "${key}" from storage`);
+    return value;
+  } catch (error) {
+    console.error(`Error loading key "${key}" from storage:`, error);
+    throw error;
+  }
 }
 
 /**
- * Mock function to clear data from storage.
- * Currently logs the key being cleared.
+ * Clears data from Chrome's local storage.
  *
- * @param {string} key - The storage key.
+ * @param {string} key - The storage key to remove.
+ * @returns {Promise<void>} A promise that resolves when the data is cleared.
  */
-export function clearData(key) {
-  console.log(`Clearing key "${key}" in storage (mock)`);
-  // Future implementation for persistent storage goes here.
+export async function clearData(key) {
+  try {
+    await chrome.storage.local.remove(key);
+    console.log(`Successfully cleared key "${key}" from storage`);
+  } catch (error) {
+    console.error(`Error clearing key "${key}" from storage:`, error);
+    throw error;
+  }
 }

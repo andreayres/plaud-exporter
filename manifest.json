@@ -8,7 +8,8 @@
         "scripting",
         "clipboardWrite",
         "notifications",
-        "downloads"
+        "downloads",
+        "storage"
     ],
     "background": {
         "service_worker": "background.js",
